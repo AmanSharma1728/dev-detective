@@ -1,0 +1,176 @@
+@use "../../mixins";
+@use "../../variables";
+
+.details-shown {
+  width: 100%;
+  background-color: variables.$bg-content-color;
+  border-radius: 10px;
+
+  box-shadow: 0 0.1rem 0.6rem variables.$component-shadow;
+
+  @include mixins.flex-center(column);
+
+  @include mixins.respond-to(768px) {
+    @include mixins.flex-center();
+  }
+
+  align-items: start;
+  gap: 1rem;
+
+  .profile-pic {
+    overflow: hidden;
+    padding-top: 2rem;
+    padding-left: 2rem;
+    img {
+      width: 6rem;
+      border-radius: 50%;
+    }
+
+    @include mixins.respond-to(768px) {
+      flex: 0 0 10rem;
+    }
+  }
+
+  .complete-details {
+    padding-top: 2.5rem;
+    padding-right: 2.5rem;
+    @include mixins.flex-center(column);
+    gap: 0.5rem;
+    align-items: start;
+    .name-date {
+      width: 100%;
+
+      @include mixins.flex-center();
+      justify-content: space-between;
+      .name {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: variables.$text-alt-color;
+      }
+    }
+
+    .profile-link a {
+      color: variables.$btn;
+
+      &:active {
+        color: variables.$btn;
+      }
+
+      &:visited {
+        color: variables.$btn;
+      }
+
+      &:hover {
+        color: variables.$btn;
+      }
+    }
+
+    .bio {
+      opacity: 0.8;
+      line-height: 1.5;
+      margin-bottom: 2rem;
+    }
+
+    .numerical-data {
+      background-color: variables.$bg-color;
+      width: 100%;
+      margin-bottom: 2rem;
+
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      ul {
+        list-style: none;
+        @include mixins.flex-center();
+        justify-content: space-around;
+
+        @include mixins.respond-to(768px) {
+          gap: 4rem;
+        }
+
+        li {
+          @include mixins.flex-center(column);
+          gap: 0.8rem;
+          .number {
+            font-size: 1.3rem;
+            color: variables.$text-alt-color;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+    .other-profiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2rem;
+      row-gap: 2rem;
+      .profile {
+        @include mixins.flex-center();
+        gap: 0.5rem;
+        i {
+          font-size: 1.3rem;
+        }
+        .twitter-link a {
+          color: variables.$btn;
+
+          &:active {
+            color: variables.$btn;
+          }
+
+          &:visited {
+            color: variables.$btn;
+          }
+
+          &:hover {
+            color: variables.$btn;
+          }
+        }
+      }
+    }
+  }
+}
+
+.details-not-shown {
+  width: 100%;
+
+  background-color: variables.$bg-content-color;
+
+  border-radius: 10px;
+  height: 45vh;
+  box-shadow: 0 0.1rem 0.6rem variables.$component-shadow;
+
+  @include mixins.flex-center(column);
+  gap: 2rem;
+
+  @include mixins.respond-to(768px) {
+    height: 50vh;
+  }
+
+  .header {
+    background-color: variables.$bg-color;
+    height: 3rem;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    ul {
+      list-style: none;
+      @include mixins.flex-center();
+      gap: 2rem;
+      @include mixins.respond-to(768px) {
+        gap: 4rem;
+      }
+
+      li {
+      }
+    }
+  }
+  .user-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    row-gap: 2rem;
+    i {
+      font-size: 1.3rem;
+    }
+  }
+}

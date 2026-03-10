@@ -1,0 +1,33 @@
+@use "../../mixins";
+@use "../../variables";
+
+.navbar-component {
+  @include mixins.flex-center();
+  gap: 5rem;
+
+  @include mixins.respond-to(768px) {
+    justify-content: space-between;
+    width: 100%;
+    font-weight: 700;
+  }
+
+  .logo {
+    cursor: pointer;
+    font-size: 1.05rem;
+  }
+
+  .mode {
+    cursor: pointer;
+    @include mixins.flex-center();
+    gap: 1.5rem;
+    .text {
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+    .icon i {
+      font-size: 1.4rem;
+    }
+  }
+}
