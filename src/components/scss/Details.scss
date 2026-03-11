@@ -21,6 +21,7 @@
     overflow: hidden;
     padding-top: 2rem;
     padding-left: 2rem;
+
     img {
       width: 6rem;
       border-radius: 50%;
@@ -37,6 +38,7 @@
     @include mixins.flex-center(column);
     gap: 0.5rem;
     align-items: start;
+    margin-bottom: 2rem;
     .name-date {
       width: 100%;
 
@@ -46,6 +48,10 @@
         font-size: 1.5rem;
         font-weight: bold;
         color: variables.$text-alt-color;
+
+        &.dark-mode {
+          color: variables.$bg-content-color;
+        }
       }
     }
 
@@ -79,6 +85,11 @@
       padding: 1rem;
       border-radius: 10px;
       font-size: 0.8rem;
+
+      &.dark-mode {
+        background-color: variables.$bg-dark;
+      }
+
       ul {
         list-style: none;
         @include mixins.flex-center();
@@ -95,6 +106,10 @@
             font-size: 1.3rem;
             color: variables.$text-alt-color;
             font-weight: bold;
+
+            &.dark-mode {
+              color: variables.$bg-content-color;
+            }
           }
         }
       }
@@ -127,6 +142,9 @@
         }
       }
     }
+  }
+  &.dark-mode {
+    background-color: variables.$bg-content-dark;
   }
 }
 
@@ -172,5 +190,9 @@
     i {
       font-size: 1.3rem;
     }
+  }
+
+  &.dark-mode {
+    background-color: variables.$bg-content-dark;
   }
 }

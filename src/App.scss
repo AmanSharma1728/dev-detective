@@ -16,19 +16,25 @@ body {
   @include mixins.respond-to(768px) {
     padding: 4rem 0;
   }
-}
 
-.app-content {
-  @include mixins.flex-center(column);
-  gap: 2rem;
-  @include mixins.respond-to(768px) {
-    width: 100%;
-    width: 55vw;
+  &.dark-mode {
+    background-color: variables.$bg-dark;
+    color: variables.$bg-content-color;
   }
-}
 
-.search-details {
-  @include mixins.flex-center(column);
-  gap: 1.5rem;
-  width: 100%;
+  .app-content {
+    @include mixins.flex-center(column);
+    padding-bottom: 4rem;
+    gap: 2rem;
+    @include mixins.respond-to(768px) {
+      width: 100%;
+      width: 65vw;
+    }
+
+    .search-details {
+      @include mixins.flex-center(column);
+      gap: 1.5rem;
+      width: 100%;
+    }
+  }
 }

@@ -1,6 +1,6 @@
 import "../scss/Details.scss";
 
-const Details = ({ userData }) => {
+const Details = ({ userData, isDark }) => {
   if (userData) {
     const {
       login,
@@ -25,14 +25,14 @@ const Details = ({ userData }) => {
     });
 
     return (
-      <div className="details-shown">
+      <div className={`details-shown ${isDark ? "dark-mode" : ""}`}>
         <div className="profile-pic">
           <img src={avatar_url} alt="" />
         </div>
 
         <div className="complete-details">
           <div className="name-date">
-            <div className="name">{name}</div>
+            <div className={`name ${isDark ? "dark-mode" : ""}`}>{name}</div>
             <div className="joining-date">Joined {date}</div>
           </div>
           <div className="profile-link">
@@ -41,19 +41,25 @@ const Details = ({ userData }) => {
 
           <div className="bio">{bio}</div>
 
-          <div className="numerical-data">
+          <div className={`numerical-data ${isDark ? "dark-mode" : ""}`}>
             <ul>
               <li>
                 <div className="heading">Repos</div>
-                <div className="number">{public_repos}</div>
+                <div className={`number ${isDark ? "dark-mode" : ""}`}>
+                  {public_repos}
+                </div>
               </li>
               <li>
                 <div className="heading">Followers</div>
-                <div className="number">{followers}</div>
+                <div className={`number ${isDark ? "dark-mode" : ""}`}>
+                  {followers}
+                </div>
               </li>
               <li>
                 <div className="heading">Following</div>
-                <div className="number">{following}</div>
+                <div className={`number ${isDark ? "dark-mode" : ""}`}>
+                  {following}
+                </div>
               </li>
             </ul>
           </div>
@@ -96,7 +102,7 @@ const Details = ({ userData }) => {
     );
   }
   return (
-    <div className="details-not-shown">
+    <div className={`details-not-shown ${isDark ? "dark-mode" : ""}`}>
       <div className="header">
         <ul>
           <li>Repos</li>

@@ -18,6 +18,10 @@
       box-shadow: 0 0.1rem 0.6rem variables.$component-shadow;
     }
 
+    &.dark-mode {
+      background-color: variables.$bg-content-dark;
+    }
+
     .username-input {
       min-width: 0;
       padding: 1rem;
@@ -35,11 +39,33 @@
         box-shadow: none;
         font-size: 1.1rem;
       }
-    }
+      &.dark-mode {
+        background-color: variables.$bg-content-dark;
+        color: variables.$bg-content-color;
 
-    .username-input::placeholder {
-      color: variables.$text-color;
-      font-family: variables.$font-family;
+        &:focus {
+          background-color: variables.$bg-content-dark;
+          color: variables.$bg-content-color;
+        }
+
+        &::placeholder {
+          color: variables.$bg-content-color;
+        }
+
+        &:-webkit-autofill,
+        &:-webkit-autofill:hover,
+        &:-webkit-autofill:focus,
+        &:-webkit-autofill:active {
+          -webkit-box-shadow: 0 0 20000px variables.$bg-content-dark inset;
+          -webkit-text-fill-color: variables.$bg-content-color;
+          transition: background-color 5000s ease-in-out 0s;
+        }
+      }
+
+      &::placeholder {
+        color: variables.$text-color;
+        font-family: variables.$font-family;
+      }
     }
 
     .submit-btn {
@@ -59,10 +85,10 @@
       @include mixins.respond-to(768px) {
         box-shadow: none;
       }
-    }
 
-    .submit-btn:hover {
-      background-color: variables.$btn-hover;
+      &:hover {
+        background-color: variables.$btn-hover;
+      }
     }
   }
 }
